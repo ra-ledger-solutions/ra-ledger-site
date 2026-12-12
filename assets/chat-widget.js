@@ -56,13 +56,22 @@
   }
 
   // Stay hidden until the chat backend answers, so visitors never see a broken chat button.
+  // After a quiet spell the backend sleeps and takes up to a minute to wake, so keep asking for a while.
   btn.style.display = 'none';
   document.body.appendChild(btn);
   document.body.appendChild(box);
   place();
   window.addEventListener('resize', place);
   if (CHAT_API_URL) {
-    fetch(CHAT_API_URL, { method: 'GET' }).then(function (r) { if (r.ok) btn.style.display = ''; }).catch(function () {});
+    var tries = 0;
+    (function check() {
+      tries++;
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = ctl ? setTimeout(function () { ctl.abort(); }, 75000) : 0;
+      fetch(CHAT_API_URL, { method: 'GET', cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { clearTimeout(timer); if (r.ok) btn.style.display = ''; else throw new Error('HTTP ' + r.status); })
+        .catch(function () { clearTimeout(timer); if (tries < 6) setTimeout(check, 10000); });
+    })();
   }
 
   var log = box.querySelector('#ra-chat-log');
@@ -99,6 +108,7 @@
     wait.className = 'ra-msg ra-bot';
     wait.textContent = '...';
     log.appendChild(wait);
+    var slow = setTimeout(function () { wait.textContent = 'One moment, the assistant is starting up...'; }, 8000);
     try {
       var res = await fetch(CHAT_API_URL, {
         method: 'POST',
@@ -107,11 +117,13 @@
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       var data = await res.json();
+      clearTimeout(slow);
       var reply = String(data.reply || 'Sorry, I could not answer that. Please email info@raledgersolutions.com.');
       wait.remove();
       add(reply, 'bot');
       history.push({ role: 'assistant', content: reply });
     } catch (err) {
+      clearTimeout(slow);
       wait.textContent = 'Sorry, the chat is unavailable right now. Please email info@raledgersolutions.com.';
     }
   });
