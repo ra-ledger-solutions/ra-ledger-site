@@ -371,6 +371,79 @@
     </div>
   </section>
 
+  <section id="price-check">
+    <div class="container narrow">
+      <div class="section-head">
+        <p class="eyebrow eyebrow-dark">Quick price check</p>
+        <h2>What would my bookkeeping cost?</h2>
+        <p>Three taps. No email needed.</p>
+      </div>
+      <div class="quiz" data-quiz>
+        <fieldset class="quiz-step">
+          <legend>1. About how many transactions a month (sales, bills, card charges)?</legend>
+          <div class="quiz-opts">
+            <button type="button" data-q="tx" data-v="low">Under 100</button>
+            <button type="button" data-q="tx" data-v="mid">100 to 300</button>
+            <button type="button" data-q="tx" data-v="high">More than 300</button>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step">
+          <legend>2. How many bank and credit card accounts?</legend>
+          <div class="quiz-opts">
+            <button type="button" data-q="acct" data-v="few">1 or 2</button>
+            <button type="button" data-q="acct" data-v="some">3 to 5</button>
+            <button type="button" data-q="acct" data-v="many">6 or more</button>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step">
+          <legend>3. Where are your books today?</legend>
+          <div class="quiz-opts">
+            <button type="button" data-q="state" data-v="current">Up to date</button>
+            <button type="button" data-q="state" data-v="behind">A few months behind</button>
+            <button type="button" data-q="state" data-v="far">A year or more behind, or never set up</button>
+          </div>
+        </fieldset>
+        <div class="quiz-result" aria-live="polite" hidden>
+          <p class="quiz-label">Your starting point</p>
+          <p class="quiz-price">Monthly bookkeeping from <strong>$250 a month</strong></p>
+          <p class="quiz-detail"></p>
+          <p class="quiz-fine">Your fee depends on how many accounts and transactions you have. Every fee is confirmed in writing before work begins.</p>
+          <div class="quiz-actions">
+            <a class="btn" href="/contact/">Get my exact quote &rarr;</a>
+            <button type="button" class="quiz-reset">Start over</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+  (function () {
+    var box = document.querySelector('[data-quiz]'); if (!box) return;
+    var picks = {}, result = box.querySelector('.quiz-result'), detail = box.querySelector('.quiz-detail');
+    function render() {
+      if (!(picks.tx && picks.acct && picks.state)) { result.hidden = true; return; }
+      var lines = [];
+      if (picks.tx === 'low' && picks.acct === 'few') lines.push('A smaller file like yours usually sits near the starting price.');
+      else lines.push('With your volume, expect a monthly fee above the starting price. We will quote it exactly on the free call.');
+      if (picks.state === 'behind') lines.push('You would also need a one-time catch-up to bring the books current, quoted separately.');
+      if (picks.state === 'far') lines.push('You would start with a one-time cleanup or setup project, quoted separately after we look at the file.');
+      detail.textContent = lines.join(' ');
+      result.hidden = false;
+    }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-q]');
+      if (b) {
+        picks[b.dataset.q] = b.dataset.v;
+        box.querySelectorAll('button[data-q="' + b.dataset.q + '"]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        render(); return;
+      }
+      if (e.target.closest('.quiz-reset')) {
+        picks = {}; box.querySelectorAll('button[data-q]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); render();
+      }
+    });
+  })();
+  </script>
+
   <section class="soft">
     <div class="container narrow">
       <div class="section-head">
