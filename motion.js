@@ -58,6 +58,26 @@
     if (el) show(el);
   });
 
+  // Safety net: anything already above the bottom of the screen is shown right away,
+  // even after a fast scroll, a jump link or a screen capture, so nothing stays faded.
+  var ticking = false;
+  function sweep() {
+    ticking = false;
+    var limit = window.innerHeight || document.documentElement.clientHeight;
+    els.forEach(function (el) {
+      if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top < limit) {
+        show(el);
+        observer.unobserve(el);
+      }
+    });
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(sweep); }
+  }, { passive: true });
+  window.addEventListener('load', sweep);
+  // After a few seconds, show everything so no visitor ever sees a faded section
+  setTimeout(function () { els.forEach(show); }, 2500);
+
   // Printouts always show everything
   window.addEventListener('beforeprint', function () { els.forEach(show); });
 })();
