@@ -10,6 +10,9 @@
   var selectors = [
     'main section:not(.hero) .section-head',
     'main .grid > *',
+    'main .ind-grid > *',
+    'main .ba > .ba-panel',
+    'main ul.cred-chips > li',
     'main .cta-band .container',
     'main .page-hero .container',
     'main .contact-info .row',
