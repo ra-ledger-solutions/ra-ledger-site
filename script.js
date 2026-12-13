@@ -100,36 +100,43 @@
     function observed(d) { var o = new Date(d); if (o.getDay() === 6) o.setDate(o.getDate() - 1); if (o.getDay() === 0) o.setDate(o.getDate() + 1); return o; }
     function list(y) {
       return [
-        ['Happy New Year', '🎆', new Date(y, 0, 1), 1],
-        ['Honoring Martin Luther King Jr. Day', '🕊️', nth(y, 0, 1, 3), 0],
-        ["Happy Presidents' Day", '🇺🇸', nth(y, 1, 1, 3), 0],
-        ['Remembering on Memorial Day', '🇺🇸', last(y, 4, 1), 0],
-        ['Celebrating Juneteenth', '🎉', new Date(y, 5, 19), 1],
-        ['Happy Independence Day', '🎇', new Date(y, 6, 4), 1],
-        ['Happy Labor Day', '🛠️', nth(y, 8, 1, 1), 0],
-        ['Happy Columbus Day', '⛵', nth(y, 9, 1, 2), 0],
-        ['Thank you, veterans, on Veterans Day', '🇺🇸', new Date(y, 10, 11), 1],
-        ['Happy Thanksgiving', '🦃', nth(y, 10, 4, 4), 0],
-        ['Merry Christmas and Happy Holidays', '🎄', new Date(y, 11, 25), 1]
+        ['Happy New Year', '🎆', 'Fireworks', new Date(y, 0, 1), 1],
+        ['Honoring Martin Luther King Jr. Day', '🕊️', 'Dove', nth(y, 0, 1, 3), 0],
+        ["Happy Presidents' Day", '🇺🇸', 'Classical building', nth(y, 1, 1, 3), 0],
+        ['Remembering on Memorial Day', '🇺🇸', 'Reminder ribbon', last(y, 4, 1), 0],
+        ['Celebrating Juneteenth', '🎉', 'Party popper', new Date(y, 5, 19), 1],
+        ['Happy Independence Day', '🎇', 'Statue of liberty', new Date(y, 6, 4), 1],
+        ['Happy Labor Day', '🛠️', 'Hammer and wrench', nth(y, 8, 1, 1), 0],
+        ['Happy Columbus Day', '⛵', 'Sailboat', nth(y, 9, 1, 2), 0],
+        ['Thank you, veterans, on Veterans Day', '🇺🇸', 'Military medal', new Date(y, 10, 11), 1],
+        ['Happy Thanksgiving', '🦃', 'Turkey', nth(y, 10, 4, 4), 0],
+        ['Merry Christmas and Happy Holidays', '🎄', 'Christmas tree', new Date(y, 11, 25), 1]
       ];
     }
     var hit = null;
     [Y - 1, Y, Y + 1].forEach(function (y) {
       list(y).forEach(function (h) {
-        var day = h[2], off = h[3] ? observed(day) : day;
+        var day = h[3], off = h[4] ? observed(day) : day;
         var start = new Date(Math.min(day, off)); start.setDate(start.getDate() - 3);
         var end = new Date(Math.max(day, off));
-        if (today >= start && today <= end && !hit) hit = { text: h[0], icon: h[1], off: off };
+        if (today >= start && today <= end && !hit) hit = { text: h[0], icon: h[1], art: h[2], off: off };
       });
     });
     if (!hit) return;
+    function art(size) {
+      var img = new Image(size, size);
+      img.alt = ''; img.decoding = 'async';
+      img.src = 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@62ecdc0/assets/' + encodeURI(hit.art) + '/3D/' + hit.art.toLowerCase().replace(/ /g, '_') + '_3d.png';
+      img.onerror = function () { var t = document.createTextNode(hit.icon); if (img.parentNode) img.parentNode.replaceChild(t, img); };
+      return img;
+    }
     var brand = document.querySelector('.site-header .brand');
     if (brand) {
       var badge = document.createElement('span');
-      badge.className = 'holiday-badge'; badge.setAttribute('aria-hidden', 'true'); badge.textContent = hit.icon;
+      badge.className = 'holiday-badge'; badge.setAttribute('aria-hidden', 'true'); badge.appendChild(art(28));
       brand.appendChild(badge);
       var bs = document.createElement('style');
-      bs.textContent = '.site-header .brand{position:relative}.holiday-badge{position:absolute;left:30px;top:-12px;font-size:20px;line-height:1;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18));animation:raBadge .6s ease-out both}@keyframes raBadge{from{opacity:0;transform:translateY(-6px) scale(.8)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.holiday-badge{animation:none}}@media(max-width:600px){.holiday-badge{font-size:17px;left:24px;top:-10px}}';
+      bs.textContent = '.site-header .brand{position:relative}.holiday-badge{position:absolute;left:28px;top:-16px;width:28px;height:28px;font-size:20px;line-height:1;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18));animation:raBadge .6s ease-out both}@keyframes raBadge{from{opacity:0;transform:translateY(-6px) scale(.8)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.holiday-badge{animation:none}}@media(max-width:600px){.holiday-badge{left:22px;top:-13px;width:24px;height:24px}.holiday-badge img{width:24px;height:24px}}';
       document.head.appendChild(bs);
     }
     var key = 'ra-holiday-' + hit.off.toISOString().slice(0, 10);
@@ -137,15 +144,16 @@
     var bar = document.createElement('div');
     bar.className = 'holiday-bar';
     bar.setAttribute('role', 'note');
-    bar.innerHTML = '<span class="holiday-icon" aria-hidden="true">' + hit.icon + '</span>' +
+    bar.innerHTML = '<span class="holiday-icon" aria-hidden="true"></span>' +
       '<span class="holiday-text">' + hit.text + ' from RA Ledger Solutions</span>' +
       '<button type="button" class="holiday-close" aria-label="Dismiss holiday message">×</button>';
+    bar.querySelector('.holiday-icon').appendChild(art(22));
     bar.querySelector('button').addEventListener('click', function () {
       bar.remove(); try { sessionStorage.setItem(key, '1'); } catch (e) {}
     });
     var style = document.createElement('style');
     style.textContent = '.holiday-bar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;padding:8px 44px 8px 16px;background:#0f2a44;color:#fff;font-size:14px;line-height:1.4;text-align:center;position:relative;border-bottom:2px solid #c9973f}' +
-      '.holiday-icon{color:#e2b25c}.holiday-text{font-weight:600}' +
+      '.holiday-icon{display:inline-flex}.holiday-icon img{display:block}.holiday-text{font-weight:600}' +
       '.holiday-close{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:rgba(255,255,255,.7);font-size:20px;line-height:1;padding:6px 10px;cursor:pointer}.holiday-close:hover,.holiday-close:focus-visible{color:#fff}' +
       '@media(max-width:600px){.holiday-bar{font-size:13px;padding:7px 40px 7px 14px}.holiday-icon{display:none}}';
     document.head.appendChild(style);
