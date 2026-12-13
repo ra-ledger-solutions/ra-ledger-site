@@ -714,3 +714,12 @@ a.tool-card .learn { color: var(--gold-text); font-weight: 700; font-size: 0.92r
 .photo-band .photo-band-copy { width: 100%; }
 .photo-band picture { width: 62%; }
 @media (max-width: 700px) { .photo-band picture { width: 100%; } }
+
+/* Mobile steadiness: stop sideways drift and jumpy content while scrolling */
+html, body { overflow-x: hidden; max-width: 100%; }
+body { position: relative; overscroll-behavior-x: none; }
+.hero, .photo-band, main section { overflow-x: clip; }
+@media (max-width: 760px) {
+  .motion-ready .reveal { transform: none !important; transition: opacity .4s ease !important; }
+  .float-chip { display: none !important; }
+}
