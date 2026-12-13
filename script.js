@@ -100,17 +100,17 @@
     function observed(d) { var o = new Date(d); if (o.getDay() === 6) o.setDate(o.getDate() - 1); if (o.getDay() === 0) o.setDate(o.getDate() + 1); return o; }
     function list(y) {
       return [
-        ['Happy New Year', '✨', new Date(y, 0, 1), 1],
-        ['Honoring Martin Luther King Jr. Day', '✊', nth(y, 0, 1, 3), 0],
-        ["Happy Presidents' Day", '★', nth(y, 1, 1, 3), 0],
-        ['Remembering on Memorial Day', '★', last(y, 4, 1), 0],
-        ['Celebrating Juneteenth', '★', new Date(y, 5, 19), 1],
-        ['Happy Independence Day', '★', new Date(y, 6, 4), 1],
-        ['Happy Labor Day', '★', nth(y, 8, 1, 1), 0],
-        ['Happy Columbus Day', '★', nth(y, 9, 1, 2), 0],
-        ['Thank you, veterans, on Veterans Day', '★', new Date(y, 10, 11), 1],
-        ['Happy Thanksgiving', '🍂', nth(y, 10, 4, 4), 0],
-        ['Merry Christmas and Happy Holidays', '❄', new Date(y, 11, 25), 1]
+        ['Happy New Year', '🎆', new Date(y, 0, 1), 1],
+        ['Honoring Martin Luther King Jr. Day', '🕊️', nth(y, 0, 1, 3), 0],
+        ["Happy Presidents' Day", '🇺🇸', nth(y, 1, 1, 3), 0],
+        ['Remembering on Memorial Day', '🇺🇸', last(y, 4, 1), 0],
+        ['Celebrating Juneteenth', '🎉', new Date(y, 5, 19), 1],
+        ['Happy Independence Day', '🎇', new Date(y, 6, 4), 1],
+        ['Happy Labor Day', '🛠️', nth(y, 8, 1, 1), 0],
+        ['Happy Columbus Day', '⛵', nth(y, 9, 1, 2), 0],
+        ['Thank you, veterans, on Veterans Day', '🇺🇸', new Date(y, 10, 11), 1],
+        ['Happy Thanksgiving', '🦃', nth(y, 10, 4, 4), 0],
+        ['Merry Christmas and Happy Holidays', '🎄', new Date(y, 11, 25), 1]
       ];
     }
     var hit = null;
@@ -123,24 +123,31 @@
       });
     });
     if (!hit) return;
+    var brand = document.querySelector('.site-header .brand');
+    if (brand) {
+      var badge = document.createElement('span');
+      badge.className = 'holiday-badge'; badge.setAttribute('aria-hidden', 'true'); badge.textContent = hit.icon;
+      brand.appendChild(badge);
+      var bs = document.createElement('style');
+      bs.textContent = '.site-header .brand{position:relative}.holiday-badge{position:absolute;left:30px;top:-12px;font-size:20px;line-height:1;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18));animation:raBadge .6s ease-out both}@keyframes raBadge{from{opacity:0;transform:translateY(-6px) scale(.8)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.holiday-badge{animation:none}}@media(max-width:600px){.holiday-badge{font-size:17px;left:24px;top:-10px}}';
+      document.head.appendChild(bs);
+    }
     var key = 'ra-holiday-' + hit.off.toISOString().slice(0, 10);
     try { if (sessionStorage.getItem(key)) return; } catch (e) {}
-    var dayName = hit.off.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
     var bar = document.createElement('div');
     bar.className = 'holiday-bar';
     bar.setAttribute('role', 'note');
     bar.innerHTML = '<span class="holiday-icon" aria-hidden="true">' + hit.icon + '</span>' +
       '<span class="holiday-text">' + hit.text + ' from RA Ledger Solutions</span>' +
-      '<span class="holiday-note">Office closed ' + dayName + '</span>' +
       '<button type="button" class="holiday-close" aria-label="Dismiss holiday message">×</button>';
     bar.querySelector('button').addEventListener('click', function () {
       bar.remove(); try { sessionStorage.setItem(key, '1'); } catch (e) {}
     });
     var style = document.createElement('style');
     style.textContent = '.holiday-bar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;padding:8px 44px 8px 16px;background:#0f2a44;color:#fff;font-size:14px;line-height:1.4;text-align:center;position:relative;border-bottom:2px solid #c9973f}' +
-      '.holiday-icon{color:#e2b25c}.holiday-text{font-weight:600}.holiday-note{color:rgba(255,255,255,.62);font-size:12.5px}' +
+      '.holiday-icon{color:#e2b25c}.holiday-text{font-weight:600}' +
       '.holiday-close{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:rgba(255,255,255,.7);font-size:20px;line-height:1;padding:6px 10px;cursor:pointer}.holiday-close:hover,.holiday-close:focus-visible{color:#fff}' +
-      '@media(max-width:600px){.holiday-bar{font-size:13px;padding:7px 40px 7px 14px}.holiday-icon{display:none}.holiday-note{flex-basis:100%}}';
+      '@media(max-width:600px){.holiday-bar{font-size:13px;padding:7px 40px 7px 14px}.holiday-icon{display:none}}';
     document.head.appendChild(style);
     var skip = document.querySelector('.skip-link');
     if (skip && skip.parentNode === document.body) skip.after(bar); else document.body.insertBefore(bar, document.body.firstChild);
