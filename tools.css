@@ -26,16 +26,16 @@ html { scroll-padding-top: 96px; }
 }
 .t-btn-primary { background: var(--gold); color: var(--navy-dark); border-color: var(--gold); }
 .t-btn-primary:hover { background: #dcae57; border-color: #dcae57; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(11, 32, 56, .16); }
-.t-btn-secondary { background: transparent; color: var(--navy); border-color: var(--navy); }
+.t-btn-secondary { background: transparent; color: var(--heading); border-color: var(--navy); }
 .t-btn-secondary:hover { background: var(--navy); color: #fff; transform: translateY(-1px); }
 .t-btn-on-navy { background: transparent; color: #fff; border-color: #fff; }
-.t-btn-on-navy:hover { background: #fff; color: var(--navy); transform: translateY(-1px); }
+.t-btn-on-navy:hover { background: #fff; color: var(--heading); transform: translateY(-1px); }
 .link-btn {
   background: none; border: 0; padding: 6px 2px; cursor: pointer;
   font: inherit; font-weight: 600; color: var(--navy-light);
   text-decoration: underline; text-underline-offset: 3px;
 }
-.link-btn:hover { color: var(--navy); }
+.link-btn:hover { color: var(--heading); }
 
 /* ---------- Hero ---------- */
 .tools-hero .eyebrow { color: var(--gold); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: .85rem; margin-bottom: .75em; }
@@ -68,7 +68,7 @@ html { scroll-padding-top: 96px; }
   stroke-dasharray: 169.65; stroke-dashoffset: 169.65;
   transition: stroke-dashoffset .5s var(--ease);
 }
-.ring-text { position: absolute; inset: 0; display: grid; place-items: center; font-family: "Poppins", "Segoe UI", Arial, sans-serif; font-weight: 600; font-size: .8rem; color: var(--navy); }
+.ring-text { position: absolute; inset: 0; display: grid; place-items: center; font-family: "Poppins", "Segoe UI", Arial, sans-serif; font-weight: 600; font-size: .8rem; color: var(--heading); }
 .quiz-count { margin: 0; color: var(--muted); font-weight: 600; }
 
 .question { transition: opacity .22s ease, transform .22s ease; }
@@ -77,8 +77,8 @@ html { scroll-padding-top: 96px; }
 .q-help { color: var(--muted); }
 .answers { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 20px 0 14px; }
 .answer {
-  font: inherit; font-weight: 600; font-size: 1.05rem; color: var(--navy);
-  background: #fff; border: 2px solid var(--line); border-radius: 8px;
+  font: inherit; font-weight: 600; font-size: 1.05rem; color: var(--heading);
+  background: var(--surface); border: 2px solid var(--line); border-radius: 8px;
   padding: 14px 18px; text-align: left; cursor: pointer;
   transition: border-color .15s, background-color .15s;
 }
@@ -109,7 +109,7 @@ html { scroll-padding-top: 96px; }
 
 .answers-review { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 14px; }
 .answers-review summary { cursor: pointer; font-weight: 600; color: var(--navy-light); text-decoration: underline; text-underline-offset: 3px; width: fit-content; }
-.answers-review summary:hover { color: var(--navy); }
+.answers-review summary:hover { color: var(--heading); }
 .answers-review ol { margin: 12px 0 0; padding-left: 1.4em; display: grid; gap: 8px; font-size: .98rem; }
 .review-answer { display: inline-block; margin-left: 4px; padding: 0 9px; border-radius: 999px; background: #fbf1df; color: var(--gold-text); font-weight: 700; font-size: .86rem; white-space: nowrap; }
 
@@ -118,17 +118,17 @@ html { scroll-padding-top: 96px; }
 .copy-buffer { position: fixed; top: 0; left: -9999px; opacity: 0; }
 
 .cta-box { margin-top: 28px; padding: 20px; background: var(--bg-soft); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 8px; }
-.cta-box p { font-weight: 600; color: var(--navy); margin-bottom: 14px; }
+.cta-box p { font-weight: 600; color: var(--heading); margin-bottom: 14px; }
 .cta-box p.cta-creds { margin: 12px 0 0; font-weight: 400; font-size: .92rem; color: var(--muted); }
-.cta-box p.cta-creds strong { color: var(--navy); font-weight: 600; letter-spacing: .04em; white-space: nowrap; }
+.cta-box p.cta-creds strong { color: var(--heading); font-weight: 600; letter-spacing: .04em; white-space: nowrap; }
 .result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 20px; }
 
 /* ---------- Runway Check ---------- */
 .runway-card { display: grid; grid-template-columns: 1fr; gap: 28px; }
 .runway-form { display: grid; gap: 18px; align-content: start; }
-.field label { display: block; font-weight: 600; color: var(--navy); font-size: 1.05rem; }
+.field label { display: block; font-weight: 600; color: var(--heading); font-size: 1.05rem; }
 .hint { color: var(--muted); font-size: .95rem; margin: 2px 0 8px; }
-.money { display: flex; align-items: center; border: 2px solid var(--line); border-radius: 8px; background: #fff; transition: border-color .15s; }
+.money { display: flex; align-items: center; border: 2px solid var(--line); border-radius: 8px; background: var(--surface); transition: border-color .15s; }
 .money:focus-within { border-color: var(--gold); }
 .money span { padding-left: 14px; color: var(--muted); font-weight: 600; }
 .money input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 12px 14px 12px 6px; font: inherit; font-size: 1.15rem; color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -142,7 +142,7 @@ html { scroll-padding-top: 96px; }
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 22px; }
 .stat { display: grid; gap: 2px; }
 .stat-label { color: var(--muted); font-weight: 600; font-size: .9rem; text-transform: uppercase; letter-spacing: .06em; }
-.stat-value { font-family: "Poppins", "Segoe UI", Arial, sans-serif; font-weight: 700; color: var(--navy); font-size: clamp(1.5rem, 6vw, 2rem); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.stat-value { font-family: "Poppins", "Segoe UI", Arial, sans-serif; font-weight: 700; color: var(--heading); font-size: clamp(1.5rem, 6vw, 2rem); font-variant-numeric: tabular-nums; line-height: 1.2; }
 .gauge { margin-bottom: 20px; }
 .gauge-bar { position: relative; height: 18px; border-radius: 999px; background: var(--line); overflow: hidden; }
 .gauge-fill { position: relative; z-index: 1; display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold-dark), var(--gold)); border-radius: 999px; transition: width .6s var(--ease); }
@@ -155,16 +155,16 @@ html { scroll-padding-top: 96px; }
 
 .whatif { margin: 4px 0 6px; padding: 16px 18px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px; }
 .whatif-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.whatif label { font-weight: 600; color: var(--navy); }
-.whatif output { font-family: "Poppins", "Segoe UI", Arial, sans-serif; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+.whatif label { font-weight: 600; color: var(--heading); }
+.whatif output { font-family: "Poppins", "Segoe UI", Arial, sans-serif; font-weight: 700; color: var(--heading); font-variant-numeric: tabular-nums; }
 .whatif input[type="range"] { width: 100%; margin: 12px 0 8px; accent-color: var(--gold-dark); cursor: pointer; }
 .whatif-text { margin: 0; color: var(--ink); }
 .whatif.is-idle .whatif-text { color: var(--muted); }
 
 /* ---------- Good to know ---------- */
 .faq { display: grid; gap: 10px; }
-.faq details { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 0 20px; }
-.faq summary { position: relative; cursor: pointer; list-style: none; padding: 16px 32px 16px 0; font-weight: 600; font-size: 1.05rem; color: var(--navy); }
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0 20px; }
+.faq summary { position: relative; cursor: pointer; list-style: none; padding: 16px 32px 16px 0; font-weight: 600; font-size: 1.05rem; color: var(--heading); }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--gold-dark); font-size: 1.5rem; font-weight: 700; line-height: 1; }
 .faq details[open] summary::after { content: "\2212"; }
@@ -181,7 +181,7 @@ html { scroll-padding-top: 96px; }
 .gauge-scale span:nth-child(5) { left: auto; right: 0; transform: none; }
 .gauge-scale .scale-unit { position: static; transform: none; }
 @media (max-width: 479px) { .gauge-scale .scale-unit { display: none; } }
-.takeaway { font-size: 1.15rem; color: var(--navy); font-weight: 600; }
+.takeaway { font-size: 1.15rem; color: var(--heading); font-weight: 600; }
 .tip strong { color: var(--gold-text); }
 
 /* ---------- Footer note ---------- */

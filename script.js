@@ -126,7 +126,7 @@
     function art(size) {
       var img = new Image(size, size);
       img.alt = ''; img.decoding = 'async';
-      img.src = 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@62ecdc0/assets/' + encodeURI(hit.art) + '/3D/' + hit.art.toLowerCase().replace(/ /g, '_') + '_3d.png';
+      img.src = '/assets/holiday/' + hit.art.toLowerCase().replace(/ /g, '-') + '.png';
       img.onerror = function () { var t = document.createTextNode(hit.icon); if (img.parentNode) img.parentNode.replaceChild(t, img); };
       return img;
     }
@@ -159,5 +159,19 @@
     document.head.appendChild(style);
     var skip = document.querySelector('.skip-link');
     if (skip && skip.parentNode === document.body) skip.after(bar); else document.body.insertBefore(bar, document.body.firstChild);
+  } catch (e) {}
+})();
+
+/* Mobile bottom bar: one tap to call or book a free call online */
+(function () {
+  try {
+    var msg = document.querySelector('.call-bar .call-msg');
+    if (!msg) return;
+    msg.textContent = 'Book a free call';
+    msg.href = 'https://calendar.app.google/5dUvX5a5fVK2CixQ8';
+    msg.target = '_blank';
+    msg.rel = 'noopener';
+    var call = document.querySelector('.call-bar .call-now');
+    if (call) call.textContent = 'Call now';
   } catch (e) {}
 })();
