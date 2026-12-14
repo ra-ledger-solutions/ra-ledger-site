@@ -13,6 +13,10 @@
   + '@keyframes ra-pulse{0%{box-shadow:0 0 0 0 rgba(201,151,63,.65),0 6px 22px rgba(11,32,56,.35)}100%{box-shadow:0 0 0 18px rgba(201,151,63,0),0 6px 22px rgba(11,32,56,.35)}}'
   + '@media (prefers-reduced-motion:reduce){#ra-chat-btn{animation:none}}'
   + '@media (max-width:480px){#ra-chat-btn{font-size:16px;padding:13px 18px 13px 14px}}'
+  // On phones the button sits inside the bottom call bar as an icon, so it never covers the page.
+  + '#ra-chat-btn.in-bar{position:static;flex:0 0 52px;justify-content:center;padding:0;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:6px;box-shadow:none;animation:none;transform:none}'
+  + '#ra-chat-btn.in-bar:hover{background:rgba(255,255,255,.12)}'
+  + '#ra-chat-btn.in-bar span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}'
   + '#ra-chat-box{position:fixed;right:16px;bottom:72px;z-index:9999;width:min(340px,calc(100vw - 32px));height:440px;max-height:calc(100vh - 170px);display:none;flex-direction:column;background:#fff;border:1px solid #c9d1da;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.25);font:14px system-ui,Arial,sans-serif;color:#1a1a1a}'
   + '#ra-chat-box.open{display:flex}'
   + '#ra-chat-head{background:#12314f;color:#fff;padding:10px 12px;border-radius:12px 12px 0 0;font-weight:600;display:flex;justify-content:space-between;align-items:center}'
@@ -43,16 +47,24 @@
     + '<div class="ra-disc">Automated assistant. Your messages are sent to our AI service to write a reply, so please don\'t share sensitive details. Not tax or legal advice. Questions? Call 718-285-6959.</div>'
     + '<form id="ra-chat-form"><input id="ra-chat-input" type="text" maxlength="500" placeholder="Ask a question..." aria-label="Your question"><button type="submit">Send</button></form>';
 
-  // On phones the site shows a fixed call bar along the bottom; sit above it instead of covering it.
+  // On phones the site shows a fixed call bar along the bottom: put the button in it as an icon (it used to float
+  // above the bar and covered page content, e.g. the credentials in the first screen), and open the chat above it.
   function place() {
-    var bar = document.querySelector('.call-bar');
-    var lift = 0;
+    var bar = document.querySelector('.call-bar'), inBar = false, lift = 0;
     if (bar) {
       var cs = window.getComputedStyle(bar);
-      if (cs.display !== 'none' && cs.position === 'fixed') lift = Math.round(bar.getBoundingClientRect().height);
+      inBar = cs.display !== 'none' && cs.position === 'fixed';
     }
-    btn.style.bottom = (16 + lift) + 'px';
-    box.style.bottom = (84 + lift) + 'px';
+    if (inBar) {
+      if (btn.parentNode !== bar) bar.appendChild(btn);
+      btn.classList.add('in-bar'); btn.style.bottom = '';
+      lift = Math.round(bar.getBoundingClientRect().height);
+      box.style.bottom = (lift + 12) + 'px';
+    } else {
+      if (btn.parentNode !== document.body) document.body.appendChild(btn);
+      btn.classList.remove('in-bar'); btn.style.bottom = '16px';
+      box.style.bottom = '84px';
+    }
   }
 
   // Stay hidden until the chat backend answers, so visitors never see a broken chat button.
