@@ -454,7 +454,7 @@ main .container:has(> .industry-art) { display: flow-root; }
   .hero-skyline { display: none; }
 }
 
-/* Advanced QuickBooks ProAdvisor feature card */
+/* QuickBooks feature card */
 .qbo-feature { display: flex; align-items: center; gap: 18px; max-width: 860px; margin: 0 auto 22px; padding: 20px 24px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 10px; text-align: left; }
 .qbo-feature h3 { margin: 0 0 4px; font-size: 1.15rem; color: var(--heading); }
 .qbo-feature p { margin: 0; font-size: 0.95rem; color: var(--muted); }
