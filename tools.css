@@ -233,7 +233,7 @@ footer.site-footer .foot-note { max-width: 760px; margin: 14px auto 0; font-size
   .whatif-top { display: none; }
   body.print-checkup #good-to-know, body.print-runway #good-to-know { display: none !important; }
   .cta-box { border: 1px solid #ccc; background: none; }
-  .cta-box p::after { content: " calendar.app.google/5dUvX5a5fVK2CixQ8"; font-weight: 400; }
+  .cta-box p::after { content: " raledgersolutions.com/contact"; font-weight: 400; }
   /* Compact so each result and its disclaimer fit on one page */
   body { line-height: 1.45; }
   .section-head { margin-bottom: 8pt; }

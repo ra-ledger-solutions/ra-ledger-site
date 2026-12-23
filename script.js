@@ -162,15 +162,13 @@
   } catch (e) {}
 })();
 
-/* Mobile bottom bar: one tap to call or book a free call online */
+/* Mobile bottom bar: one tap to call or request an appointment */
 (function () {
   try {
     var msg = document.querySelector('.call-bar .call-msg');
     if (!msg) return;
-    msg.textContent = 'Book a free call';
-    msg.href = 'https://calendar.app.google/5dUvX5a5fVK2CixQ8';
-    msg.target = '_blank';
-    msg.rel = 'noopener';
+    msg.textContent = 'Request a call';
+    msg.href = '/contact/#request';
     var call = document.querySelector('.call-bar .call-now');
     if (call) call.textContent = 'Call now';
   } catch (e) {}
