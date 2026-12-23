@@ -3,12 +3,11 @@
   var toggle = document.querySelector('.menu-toggle');
   var nav = document.querySelector('nav.main-nav');
   if (!toggle || !nav) return;
-  if (!nav.id) nav.id = 'primary-nav';
-  toggle.setAttribute('aria-controls', nav.id);
-  toggle.setAttribute('aria-expanded', 'false');
+  var label = toggle.querySelector('.menu-label');
   function setOpen(open) {
     nav.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (label) label.textContent = open ? 'Close' : 'Menu';
   }
   toggle.addEventListener('click', function (e) {
     e.stopPropagation();
@@ -16,21 +15,21 @@
   });
   nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') setOpen(false); });
   document.addEventListener('click', function (e) {
-    if (nav.classList.contains('open') && !nav.contains(e.target) && e.target !== toggle) setOpen(false);
+    if (nav.classList.contains('open') && !nav.contains(e.target)) setOpen(false);
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); toggle.focus(); }
   });
-  var mq = window.matchMedia('(min-width: 681px)');
+  var mq = window.matchMedia('(min-width: 961px)');
   var reset = function (ev) { if (ev.matches) setOpen(false); };
   if (mq.addEventListener) mq.addEventListener('change', reset); else if (mq.addListener) mq.addListener(reset);
 })();
 
 // Load the chat box on every page. It stays hidden until the chat service responds.
 (function () {
-  if (document.querySelector('script[src="/assets/chat-widget.js"]')) return;
+  if (window.__raChatLoaded || document.querySelector('script[src^="/assets/chat-widget.js"]')) return;
   var s = document.createElement('script');
-  s.src = '/assets/chat-widget.js';
+  s.src = '/assets/chat-widget.js?v=20261223';
   document.body.appendChild(s);
 })();
 
@@ -65,8 +64,12 @@
     if (ts && !ts.value) ts.value = String(Date.now() - formLoadedAt);
     var captcha = form.querySelector('.cf-turnstile');
     var captchaOn = captcha && captcha.getAttribute('data-sitekey') !== 'TURNSTILE_SITE_KEY';
-    if (captchaOn && !form.querySelector('[name="cf-turnstile-response"]').value) {
-      if (status) status.textContent = 'Please wait a moment for the security check to finish, then send again.';
+    var token = form.querySelector('[name="cf-turnstile-response"]');
+    if (captchaOn && !(token && token.value)) {
+      // If a blocker stops the security check from loading, say so instead of doing nothing.
+      if (status) status.textContent = window.turnstile
+        ? 'Please wait a moment for the security check to finish, then send again.'
+        : 'The security check could not load in your browser. Please call 718-285-6959 or email info@raledgersolutions.com.';
       return;
     }
     var btn = form.querySelector('button[type="submit"]');
@@ -143,7 +146,8 @@
     try { if (sessionStorage.getItem(key)) return; } catch (e) {}
     var bar = document.createElement('div');
     bar.className = 'holiday-bar';
-    bar.setAttribute('role', 'note');
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Holiday greeting');
     bar.innerHTML = '<span class="holiday-icon" aria-hidden="true"></span>' +
       '<span class="holiday-text">' + hit.text + ' from RA Ledger Solutions</span>' +
       '<button type="button" class="holiday-close" aria-label="Dismiss holiday message">×</button>';
@@ -154,22 +158,10 @@
     var style = document.createElement('style');
     style.textContent = '.holiday-bar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;padding:8px 44px 8px 16px;background:#0f2a44;color:#fff;font-size:14px;line-height:1.4;text-align:center;position:relative;border-bottom:2px solid #c9973f}' +
       '.holiday-icon{display:inline-flex}.holiday-icon img{display:block}.holiday-text{font-weight:600}' +
-      '.holiday-close{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:rgba(255,255,255,.7);font-size:20px;line-height:1;padding:6px 10px;cursor:pointer}.holiday-close:hover,.holiday-close:focus-visible{color:#fff}' +
+      '.holiday-close{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:22px;line-height:1;min-width:36px;min-height:32px;padding:4px 10px;cursor:pointer}.holiday-close:hover{color:#dcae57}' +
       '@media(max-width:600px){.holiday-bar{font-size:13px;padding:7px 40px 7px 14px}.holiday-icon{display:none}}';
     document.head.appendChild(style);
     var skip = document.querySelector('.skip-link');
     if (skip && skip.parentNode === document.body) skip.after(bar); else document.body.insertBefore(bar, document.body.firstChild);
-  } catch (e) {}
-})();
-
-/* Mobile bottom bar: one tap to call or request an appointment */
-(function () {
-  try {
-    var msg = document.querySelector('.call-bar .call-msg');
-    if (!msg) return;
-    msg.textContent = 'Request a call';
-    msg.href = '/contact/#request';
-    var call = document.querySelector('.call-bar .call-now');
-    if (call) call.textContent = 'Call now';
   } catch (e) {}
 })();

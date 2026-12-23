@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200"><defs><path id="p734" d="M503 527Q503 433 442 380Q380 328 279 327L274 252H124L119 438H179Q256 438 296 457Q337 476 337 526Q337 561 318 581Q299 601 265 601Q229 601 209 580Q189 560 189 525H28Q26 586 54 635Q81 684 136 712Q190 741 267 741Q374 741 438 685Q503 629 503 527ZM99 84Q99 124 128 151Q156 178 201 178Q245 178 274 151Q302 124 302 84Q302 45 274 18Q245 -8 201 -8Q156 -8 128 18Q99 45 99 84Z"/></defs>
   <circle cx="160" cy="104" r="92" fill="#f6f8fa"/>
   <rect x="92" y="40" width="112" height="136" rx="8" fill="#ffffff" stroke="#e3e8ec" stroke-width="3"/>
   <rect x="108" y="58" width="56" height="8" rx="4" fill="#12314f"/>
   <path d="M108 82 H188 M108 100 H188 M108 118 H170 M108 136 H180 M108 154 H160" stroke="#e3e8ec" stroke-width="6" stroke-linecap="round"/>
   <circle cx="206" cy="118" r="30" fill="#ffffff" fill-opacity="0.75" stroke="#12314f" stroke-width="8"/>
   <path d="M228 140 L254 166" stroke="#12314f" stroke-width="12" stroke-linecap="round"/>
-  <text x="206" y="128" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="700" fill="#c9973f">?</text>
+  <g fill="#c9973f" transform="translate(198.47 128) scale(0.02800 -0.02800)"><use href="#p734"/></g>
 </svg>

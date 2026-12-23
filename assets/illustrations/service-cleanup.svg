@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320" xmlns:c2pa="http://c2pa.org/manifest">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320" xmlns:c2pa="http://c2pa.org/manifest"><defs><path id="p734" d="M503 527Q503 433 442 380Q380 328 279 327L274 252H124L119 438H179Q256 438 296 457Q337 476 337 526Q337 561 318 581Q299 601 265 601Q229 601 209 580Q189 560 189 525H28Q26 586 54 635Q81 684 136 712Q190 741 267 741Q374 741 438 685Q503 629 503 527ZM99 84Q99 124 128 151Q156 178 201 178Q245 178 274 151Q302 124 302 84Q302 45 274 18Q245 -8 201 -8Q156 -8 128 18Q99 45 99 84Z"/></defs>
   <circle cx="240" cy="168" r="142" fill="#f6f8fa"/>
   <path d="M60 272 H420" stroke="#e3e8ec" stroke-width="4" stroke-linecap="round"/>
   <g transform="translate(70 120) rotate(-12 60 70)"><rect width="118" height="140" rx="8" fill="#ffffff" stroke="#c8d1d9" stroke-width="3"/><g fill="#d6dde3"><rect x="16" y="22" width="70" height="8" rx="4"/><rect x="16" y="44" width="86" height="8" rx="4"/><rect x="16" y="66" width="54" height="8" rx="4"/></g></g>
   <g transform="translate(84 112) rotate(8 60 70)"><rect width="118" height="148" rx="8" fill="#ffffff" stroke="#c8d1d9" stroke-width="3"/><g fill="#d6dde3"><rect x="16" y="24" width="80" height="8" rx="4"/><rect x="16" y="46" width="60" height="8" rx="4"/><rect x="16" y="68" width="88" height="8" rx="4"/><rect x="16" y="90" width="50" height="8" rx="4"/></g>
     <circle cx="96" cy="118" r="15" fill="#c9973f"/><path d="M96 109 v10" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round"/><circle cx="96" cy="126" r="2.2" fill="#ffffff"/></g>
-  <circle cx="74" cy="114" r="13" fill="#f6e6c6"/><text x="74" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#8a611f">?</text>
+  <circle cx="74" cy="114" r="13" fill="#f6e6c6"/><g fill="#8a611f" transform="translate(69.43 120) scale(0.01700 -0.01700)"><use href="#p734"/></g>
   <g fill="none" stroke="#c9973f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M226 186 H268"/><path d="M256 172 l14 14 l-14 14"/></g>
   <g transform="translate(286 100)">
     <rect x="0" y="0" width="124" height="172" rx="10" fill="#12314f"/>

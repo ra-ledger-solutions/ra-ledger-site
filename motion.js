@@ -8,18 +8,16 @@
   if (reduce || !('IntersectionObserver' in window)) return;
 
   var selectors = [
-    'main section:not(.hero) .section-head',
+    'main .section-head',
     'main .grid > *',
     'main .ind-grid > *',
     'main .ba > .ba-panel',
-    'main ul.cred-chips > li',
-    'main .cta-band .container',
-    'main .page-hero .container',
-    'main .contact-info .row',
-    'main form.contact-form',
-    'main .industry-art',
-    'main .cred-extra',
-    'main .scope-note'
+    'main .duo > .panel',
+    'main ol.steps > li',
+    'main .svc-row > *',
+    'main .split > *',
+    'main .quiz',
+    'main .cta-band .container'
   ];
   var els = Array.prototype.slice.call(document.querySelectorAll(selectors.join(',')));
   if (!els.length) return;
@@ -40,7 +38,7 @@
   els.forEach(function (el) {
     // Cards in a row arrive one after another
     var parent = el.parentElement;
-    if (parent && parent.classList.contains('grid')) {
+    if (parent && /(^| )(grid|ind-grid|steps|duo)( |$)/.test(parent.className)) {
       var i = Array.prototype.indexOf.call(parent.children, el);
       el.style.transitionDelay = Math.min(i, 5) * 90 + 'ms';
       el.addEventListener('transitionend', function clear() {
