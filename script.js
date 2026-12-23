@@ -29,7 +29,7 @@
 (function () {
   if (window.__raChatLoaded || document.querySelector('script[src^="/assets/chat-widget.js"]')) return;
   var s = document.createElement('script');
-  s.src = '/assets/chat-widget.js?v=20261223b';
+  s.src = '/assets/chat-widget.js?v=20261223c';
   document.body.appendChild(s);
 })();
 
@@ -69,7 +69,7 @@
       // If a blocker stops the security check from loading, say so instead of doing nothing.
       if (status) status.textContent = window.turnstile
         ? 'Please wait a moment for the security check to finish, then send again.'
-        : 'The security check could not load in your browser. Please call 718-285-6959 or email info@raledgersolutions.com.';
+        : 'The security check could not load in your browser. Please call 718-285-6959 or email info\u0040raledgersolutions.com.';
       return;
     }
     var btn = form.querySelector('button[type="submit"]');
@@ -84,7 +84,7 @@
       .catch(function () {
         if (btn) btn.disabled = false;
         if (window.turnstile) try { window.turnstile.reset(); } catch (_) {}
-        if (status) status.textContent = 'Sorry, your message could not be sent. Please call 718-285-6959 or email info@raledgersolutions.com.';
+        if (status) status.textContent = 'Sorry, your message could not be sent. Please call 718-285-6959 or email info\u0040raledgersolutions.com.';
       });
   });
 })();

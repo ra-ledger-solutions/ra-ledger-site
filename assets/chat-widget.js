@@ -127,7 +127,7 @@
     input.value = '';
     add(q, 'user');
     history.push({ role: 'user', content: q });
-    if (!CHAT_API_URL) { add('The chat is not connected yet. Please email info@raledgersolutions.com.', 'bot'); return; }
+    if (!CHAT_API_URL) { add('The chat is not connected yet. Please email info\u0040raledgersolutions.com.', 'bot'); return; }
     var wait = document.createElement('div');
     wait.className = 'ra-msg ra-bot';
     wait.textContent = '...';
@@ -142,13 +142,13 @@
       if (!res.ok) throw new Error('HTTP ' + res.status);
       var data = await res.json();
       clearTimeout(slow);
-      var reply = String(data.reply || 'Sorry, I could not answer that. Please email info@raledgersolutions.com.');
+      var reply = String(data.reply || 'Sorry, I could not answer that. Please email info\u0040raledgersolutions.com.');
       wait.remove();
       add(reply, 'bot');
       history.push({ role: 'assistant', content: reply });
     } catch (err) {
       clearTimeout(slow);
-      wait.textContent = 'Sorry, the chat is unavailable right now. Please email info@raledgersolutions.com.';
+      wait.textContent = 'Sorry, the chat is unavailable right now. Please email info\u0040raledgersolutions.com.';
     }
   });
 })();
