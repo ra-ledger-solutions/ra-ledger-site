@@ -27,7 +27,10 @@
   + '#ra-chat-form{display:flex;gap:6px;padding:8px;border-top:1px solid #e1e6ec}'
   + '#ra-chat-form input{flex:1;min-width:0;padding:10px;border:1px solid #8593a0;border-radius:8px;background:#fff;color:#1a1a1a;font:16px system-ui,Arial,sans-serif}'
   + '#ra-chat-form button{background:#c9973f;color:#0b2038;border:0;border-radius:8px;padding:0 14px;font:600 14px system-ui,Arial,sans-serif;cursor:pointer}'
-  + '.ra-disc{font-size:12px;line-height:1.35;color:#555;padding:0 10px 6px}';
+  + '.ra-disc{font-size:12px;line-height:1.35;color:#555;padding:0 10px 6px}'
+  + '#ra-chat-form input::placeholder{color:#5c6873;opacity:1}'
+  + '@media (prefers-color-scheme:dark){#ra-chat-box{background:#152435;border-color:#3b5069;color:#e8eef5}#ra-chat-head{background:#0b2038}.ra-bot{background:#22354a}.ra-user{background:#c9973f;color:#0b2038}'
+  + '#ra-chat-form{border-top-color:#2a3d52}#ra-chat-form input{background:#0f1c2b;color:#e8eef5;border-color:#6d8196}#ra-chat-form input::placeholder{color:#a5b5c5}.ra-disc{color:#a5b5c5}}';
 
   var style = document.createElement('style');
   style.textContent = css;
@@ -47,7 +50,7 @@
   box.setAttribute('aria-label', 'Chat with RA Ledger Solutions');
   box.innerHTML = '<div id="ra-chat-head"><span>RA Ledger Assistant</span><button type="button" aria-label="Close chat">&times;</button></div>'
     + '<div id="ra-chat-log" role="log" aria-live="polite" tabindex="0" aria-label="Conversation"></div>'
-    + '<div class="ra-disc">Automated assistant. Your messages are sent to our AI service to write a reply, so please don\'t share sensitive details. Not tax or legal advice. Questions? Call 718-285-6959.</div>'
+    + '<div class="ra-disc">Automated assistant. Your messages are sent to our AI service to write a reply, so please don\'t share sensitive details. Not tax or legal advice. Questions? Call <span style="white-space:nowrap">718-285-6959</span>.</div>'
     + '<form id="ra-chat-form"><input id="ra-chat-input" type="text" maxlength="500" placeholder="Ask a question..." aria-label="Your question"><button type="submit">Send</button></form>';
 
   // On phones the site shows a fixed call bar along the bottom: put the button in it as an icon (it used to float

@@ -37,7 +37,7 @@
 
 /* ---------- Sections ---------- */
 .tool-section { scroll-margin-top: 80px; }
-.kicker { color: var(--gold-text); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: .82rem; margin-bottom: .4em; }
+.section-head .kicker, .kicker { color: var(--gold-text); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: .82rem; margin-bottom: .4em; }
 .disclaimer { color: var(--muted); font-size: .92rem; margin: 18px auto 0; max-width: 780px; }
 .disclaimer p { color: var(--muted); margin: 0 0 .5em; }
 .disclaimer strong { color: var(--ink); }
@@ -67,12 +67,12 @@
 .answers { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 20px 0 14px; }
 .answer {
   font: inherit; font-weight: 600; font-size: 1.05rem; color: var(--heading);
-  background: var(--surface); border: 2px solid var(--line); border-radius: 8px;
+  background: var(--surface); border: 1px solid var(--field-line); border-radius: 8px;
   padding: 14px 18px; text-align: left; cursor: pointer;
   transition: border-color .15s, background-color .15s;
 }
 .answer:hover { border-color: var(--gold); background: var(--tint); }
-.answer[aria-pressed="true"] { border-color: var(--gold); background: var(--tint); }
+.answer[aria-pressed="true"] { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); background: var(--tint); }
 .q-friendly { color: var(--gold-text); font-style: italic; margin-bottom: 0; }
 .quiz-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--line); }
 
@@ -92,7 +92,7 @@
 .list-steps li { counter-increment: step; position: relative; padding-left: 40px; }
 .list-steps li::before {
   content: counter(step); position: absolute; left: 0; top: 0;
-  width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #fff;
+  width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: var(--navy-dark);
   font-family: "Poppins", "Segoe UI", Arial, sans-serif; font-weight: 600; font-size: .85rem; display: grid; place-items: center;
 }
 
@@ -155,8 +155,8 @@
 .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0 20px; }
 .faq summary { position: relative; cursor: pointer; list-style: none; padding: 16px 32px 16px 0; font-weight: 600; font-size: 1.05rem; color: var(--heading); }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--gold-dark); font-size: 1.5rem; font-weight: 700; line-height: 1; }
-.faq details[open] summary::after { content: "\2212"; }
+.faq summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 9px; height: 9px; margin-top: -7px; border: solid var(--heading); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s ease; }
+.faq details[open] summary::after { margin-top: -2px; transform: rotate(225deg); }
 .faq details p { margin: 0 0 16px; }
 .review-note { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); text-align: center; }
 .review-note p { margin-bottom: 14px; }
@@ -188,7 +188,7 @@
 /* ---------- Cash-Flow Forecaster ---------- */
 .cf-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 24px; align-items: start; }
 @media (max-width: 880px) { .cf-grid { grid-template-columns: minmax(0, 1fr); } }
-.cf-panel { display: grid; gap: 18px; min-width: 0; }
+.cf-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-width: 0; }
 .cf-results { border-left: 1px solid var(--line); padding-left: 24px; }
 @media (max-width: 880px) { .cf-results { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 22px; } }
 .cf-panel h2 { font-size: 1.3rem; margin: 0; }
@@ -199,11 +199,11 @@
 .cf-panel .field { display: grid; gap: 6px; min-width: 0; }
 .cf-panel .field-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .cf-panel .field label { font-weight: 600; }
-.cf-panel .money-in { display: flex; align-items: center; border: 1px solid var(--field-line); background: var(--field); color: var(--ink); border-radius: 6px; }
+.cf-panel .money-in { display: flex; align-items: center; border: 1px solid var(--field-line); background: var(--field); color: var(--ink); border-radius: 8px; }
 .cf-panel .money-in:focus-within, .cf-panel select:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
 .cf-panel .money-in span { padding-left: 12px; color: var(--muted); }
 .cf-panel .money-in input { border: 0; background: transparent; padding: 11px 12px; width: 100%; min-width: 0; font: inherit; outline: none; }
-.cf-panel select { border: 1px solid var(--field-line); background: var(--field); color: var(--ink); border-radius: 6px; padding: 11px 12px; width: 100%; font: inherit; }
+.cf-panel select { -webkit-appearance: none; appearance: none; width: 100%; min-height: 48px; padding: 11px 42px 11px 12px; border: 1px solid var(--field-line); border-radius: 8px; background-color: var(--field); background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 22px) 54%, calc(100% - 16px) 54%; background-size: 6px 6px; background-repeat: no-repeat; color: var(--ink); font: inherit; }
 .cf-panel input[type="range"] { width: 100%; accent-color: var(--gold-dark); }
 .cf-panel .row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 480px) { .cf-panel .row2 { grid-template-columns: minmax(0, 1fr); } }
@@ -222,6 +222,11 @@
 .cf-panel th:first-child, .cf-panel td:first-child { text-align: left; }
 .cf-panel td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .cf-panel td.neg { color: var(--bad); }
+@media (max-width: 520px) { /* all five columns fit on a phone */
+  .cf-panel table { font-size: .86rem; }
+  .cf-panel th, .cf-panel td { padding: 7px 3px; }
+  .cf-panel th { font-size: .66rem; letter-spacing: .02em; white-space: normal; vertical-align: bottom; }
+}
 .cf-panel details summary { cursor: pointer; font-weight: 600; }
 .cf-panel { --accent: var(--link); --chart-fill: rgb(30 74 115 / .12); --fg: var(--ink); --font-num: inherit; }
 .forecast-card { text-align: center; }

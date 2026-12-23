@@ -29,7 +29,7 @@
 (function () {
   if (window.__raChatLoaded || document.querySelector('script[src^="/assets/chat-widget.js"]')) return;
   var s = document.createElement('script');
-  s.src = '/assets/chat-widget.js?v=20261223';
+  s.src = '/assets/chat-widget.js?v=20261223b';
   document.body.appendChild(s);
 })();
 

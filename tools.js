@@ -47,15 +47,15 @@
     {
       q: "Do your bank and credit card accounts get reconciled every month?",
       help: "Reconciling just means checking that your books match your bank statement, line by line.",
-      friendly: "No judgment, most owners are somewhere in the middle.",
+      friendly: "No judgment. It is fine to land in the middle.",
       good: "Your accounts are reconciled, so the numbers in your books match the bank.",
       step: "Reconcile each bank and credit card account to its monthly statement, starting with the most recent month. QuickBooks has a built-in Reconcile tool for this.",
       unsure: "Check when each account was last reconciled. The Reconcile screen in QuickBooks shows the last statement date for each one."
     },
     {
       q: "Is your “Uncategorized” or “Ask My Accountant” list close to empty?",
-      help: "These are the transactions that haven't been sorted into a category yet.",
-      friendly: "Everyone has a few. It's the pile-up that matters.",
+      help: "These are the transactions that haven’t been sorted into a category yet.",
+      friendly: "Everyone has a few. It’s the pile-up that matters.",
       good: "Your transactions are categorized, so your reports tell a true story.",
       step: "Set aside an hour to sort your uncategorized transactions. Start with the largest amounts first.",
       unsure: "Open your Chart of Accounts in QuickBooks and look at the balance of any “Uncategorized” or “Ask My Accountant” account."
@@ -66,20 +66,20 @@
       friendly: "Busy seasons happen. This is just a snapshot.",
       good: "Your books are current, which makes every decision easier.",
       step: "Pick one regular time each week, even 30 minutes, to keep the books moving. Small and steady beats big catch-ups.",
-      unsure: "Look at the date of the most recent transaction you reviewed. That's how current your books really are."
+      unsure: "Look at the date of the most recent transaction you reviewed. That’s how current your books really are."
     },
     {
       q: "Do you keep business and personal money in separate accounts?",
       help: "A dedicated business checking account and card, used only for the business.",
-      friendly: "Lots of owners start out mixed. It's an easy fix.",
+      friendly: "Lots of owners start out mixed. It’s an easy fix.",
       good: "Business and personal money are kept apart, which makes tax time much simpler.",
       step: "Open a business-only checking account and card, and run all business money through them from here on.",
-      unsure: "Scan last month's statements. If personal and business purchases share an account, that's your answer."
+      unsure: "Scan last month’s statements. If personal and business purchases share an account, that’s your answer."
     },
     {
       q: "When you pay yourself, is it recorded as an owner draw, rather than a business expense?",
-      help: "Money you take out for yourself usually isn't an expense of the business.",
-      friendly: "This one trips up a lot of people. You're in good company.",
+      help: "Money you take out for yourself usually isn’t an expense of the business.",
+      friendly: "This one trips up a lot of people. You’re in good company.",
       good: "Your own pay is kept separate from expenses, so your profit numbers are easier to trust.",
       step: "Ask your bookkeeper or tax professional how payments to yourself should be recorded for your type of business, then set up the right account for them.",
       unsure: "Find a recent payment to yourself in QuickBooks and see which account it landed in."
@@ -95,14 +95,14 @@
     {
       q: "Do you know who owes you money right now, and how much?",
       help: "Unpaid invoices from customers, sometimes called accounts receivable.",
-      friendly: "Chasing payments is nobody's favorite job.",
+      friendly: "Chasing payments is nobody’s favorite job.",
       good: "You know who owes you money, so nothing slips through the cracks.",
       step: "Run an A/R Aging report and send a friendly reminder on anything more than 30 days old.",
       unsure: "Run the A/R Aging Summary report in QuickBooks. It lists unpaid invoices by customer."
     },
     {
       q: "If you collect sales tax, do you set it aside and file on time?",
-      help: "Don't collect sales tax? Choose “Doesn't apply” and it won't count either way.",
+      help: "Don’t collect sales tax? Choose “Doesn’t apply” and it won’t count either way.",
       friendly: "Deadlines sneak up on everyone.",
       good: "You set sales tax aside and keep up with filing, which helps you avoid late surprises.",
       step: "Consider keeping the sales tax you collect in a separate savings account, and put your filing dates on your calendar. A tax professional can confirm what applies to you.",
@@ -111,7 +111,7 @@
     },
     {
       q: "Do you look at a Profit & Loss report at least once a quarter?",
-      help: "A Profit & Loss (P&L) shows what came in, what went out and what's left.",
+      help: "A Profit & Loss (P&L) shows what came in, what went out and what’s left.",
       friendly: "Last one! Thanks for sticking with it.",
       good: "You check your Profit & Loss regularly, so you know how the business is really doing.",
       step: "Put a quarterly reminder on your calendar to look over your Profit & Loss. Fifteen minutes is enough.",
@@ -121,30 +121,30 @@
 
   var FALLBACK_GOOD = [
     "You took a few minutes to look honestly at your books. Many owners never get around to it.",
-    "You were honest about where things stand, and that's how every cleanup starts.",
-    "You're running a business and keeping it going. The books can catch up."
+    "You were honest about where things stand, and that’s how every cleanup starts.",
+    "You’re running a business and keeping it going. The books can catch up."
   ];
   var MAINTAIN_STEPS = [
     "Keep a simple monthly routine: reconcile, categorize, then glance at your Profit & Loss.",
     "Talk with a tax professional about setting money aside each month for taxes.",
-    "Once a year, compare your pricing and biggest expenses with last year's numbers."
+    "Once a year, compare your pricing and biggest expenses with last year’s numbers."
   ];
   var LEVELS = {
     good: {
       title: "In good shape",
-      summary: "Nice work. Based on your answers, you're doing the things that keep a business easier to run. A little upkeep keeps it that way."
+      summary: "Nice work. Based on your answers, you’re doing the things that keep a business easier to run. A little upkeep keeps it that way."
     },
     tidy: {
       title: "A few things to tidy",
-      summary: "You've got a solid base to build on. A few areas need tidying, and each one is a small, doable fix."
+      summary: "You’ve got a solid base to build on. A few areas need tidying, and each one is a small, doable fix."
     },
     cleanup: {
       title: "Worth a cleanup",
-      summary: "You're not alone. Plenty of busy owners land here, and a cleanup is quicker than it sounds. You've already taken the first step."
+      summary: "You’re not alone, and this is fixable one step at a time. You’ve already taken the first step."
     }
   };
 
-  var ANSWER_LABELS = { yes: "Yes", unsure: "Not sure", no: "No", na: "Doesn't apply" };
+  var ANSWER_LABELS = { yes: "Yes", unsure: "Not sure", no: "No", na: "Doesn’t apply" };
 
   var CIRC = 2 * Math.PI * 27; // progress ring circumference (r = 27)
   var TOTAL = QUESTIONS.length;
@@ -317,7 +317,7 @@
 
   $("ck-copy").addEventListener("click", function () {
     if (!lastCheckup) return;
-    var lines = ["The Books Checkup – RA Ledger Solutions", "Result: " + lastCheckup.level.title, "", lastCheckup.level.summary, "", "What you're doing well:"];
+    var lines = ["The Books Checkup – RA Ledger Solutions", "Result: " + lastCheckup.level.title, "", lastCheckup.level.summary, "", "What you’re doing well:"];
     lastCheckup.good.forEach(function (t) { lines.push("- " + t); });
     lines.push("", "Your next 3 steps:");
     lastCheckup.steps.forEach(function (t, i) { lines.push((i + 1) + ". " + t); });
@@ -398,7 +398,7 @@
         ? "Good news: your business brings in more than it spends, about " + money(net) + " extra each month."
         : "Good news: money in and money out are balanced, so your cash is holding steady.";
       tip = net > 0
-        ? "Consider moving a slice of each month's extra into a separate savings account for slow months."
+        ? "Consider moving a slice of each month’s extra into a separate savings account for slow months."
         : "Build a little cushion by setting aside even 5% of what comes in each month.";
     } else {
       var months = cash / -net;
@@ -406,19 +406,19 @@
       runwayText = monthsShort(months);
       gaugeLabel = "Runway gauge: " + monthsPhrase(months) + " out of 12.";
       if (cash === 0) {
-        takeaway = "More is going out than coming in, and there isn't a cash cushion yet. You're not stuck, and this is the moment a plan helps most.";
+        takeaway = "More is going out than coming in, and there isn’t a cash cushion yet. You’re not stuck, and this is the moment a plan helps most.";
         tip = "Write down every bill due in the next 30 days and talk to vendors early. Many are willing to work with you.";
       } else if (months >= 12) {
         takeaway = "You have a comfortable cushion of " + monthsPhrase(months) + ", even if nothing changes.";
         tip = "Use this breathing room to review your three biggest expenses and see if any have crept up.";
       } else if (months >= 6) {
-        takeaway = "You have a solid cushion of " + monthsPhrase(months) + ". That's time to make a plan, not a reason to worry.";
-        tip = "Follow up on unpaid invoices first. It's often the fastest cash a business can find.";
+        takeaway = "You have a solid cushion of " + monthsPhrase(months) + ". That’s time to make a plan, not a reason to worry.";
+        tip = "Follow up on unpaid invoices first. It’s often the fastest cash a business can find.";
       } else if (months >= 3) {
         takeaway = "Things are a little tight, with " + monthsPhrase(months) + " of cushion. Small changes now go a long way.";
-        tip = "List your subscriptions and recurring bills. Many owners find one or two they no longer need.";
+        tip = "List your subscriptions and recurring bills. See if there are any you no longer need.";
       } else {
-        takeaway = "Cash is tight right now, with " + monthsPhrase(months) + " of cushion. You're not stuck, and this is the moment a plan helps most.";
+        takeaway = "Cash is tight right now, with " + monthsPhrase(months) + " of cushion. You’re not stuck, and this is the moment a plan helps most.";
         tip = "Write down every bill due in the next 30 days and talk to vendors early. Many are willing to work with you.";
       }
     }
